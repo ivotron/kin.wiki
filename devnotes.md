@@ -1,23 +1,25 @@
-# metadata
-
-A KV store is used to store revisions. Each remote materializes this 
-DB "natively" (e.g. POSIX uses files, S3 object, etc.). See 
+The goal of Kin is to provide a git-like framework to deal with any 
+type of dataset. This is realized by having a pluggable architecture 
+that supports multiple backends (types of `remotes`, in git terms).
 
 # backends
 
-This describes the workflow for each kin command on distinct backends
+This section describes how Kin would work for the git-like operations 
+on distinct backends.
 
 ## POSIX
 
 All operations can be realized with `cp` commands. The `.kin` folder 
-contains revisions in `.kin/revisions` that are the same as what other 
-filesystems do when having `.snapshots/` folders.
+contains revisions in `.kin/revisions/` that are analogous to what 
+other filesystems do when they support snapshots (usually inside a 
+`.snapshots/` folder). Filesystem-specific backends could be 
+developed. For example, a backend for ZFS would create "native" 
+snapshots instead of using POSIX operations. This could also be 
+applicable for networked FS such as CephFS.
 
-### `push`
-
-Assuming the version to be committed is denoted by `COMMIT`, when a 
-push is done, a `.kin/revisions/COMMIT` folder is created and files 
-are copied to this location, as is.
+ * `push`. Assuming the version to be committed is denoted by 
+   `COMMIT`, when a push is done, a `.kin/revisions/COMMIT` folder is 
+   created and files are copied to this location, as is.
 
 ## RADOS
 
@@ -30,16 +32,19 @@ There are two modes of operation:
     where the header is the hierarchy (many other alternatives are 
     possible)
 
-  * "bare" (or detached). Where revisions are used
+  * "bare" (or detached) where the contents of RADOS objects are 
+    modified by clients using librados. In this mode of operation, 
+    `kin` commands serve to communicate to the backend that a new 
+    version should be forked. This can initially be done with pool 
+    snapshots.
 
-
-The above define two distinct backends for RADOS (`rados-native` or 
-`rados-posix-like`)
+The above defines two distinct type of backends for RADOS, 
+`rados-native` and `rados-posix-like`.
 
 ## S3
 
-Similar to `posix-like` mode of RADOS, but using the S3 API instead of 
-RADOS'.
+Similar to the POSIX-like mode of RADOS, but using the S3 API instead 
+of RADOS'.
 
 ## OpenDAP
 
@@ -49,3 +54,9 @@ be defined by
 
 In the long term, the goal is to extend one of the OpenDAP 
 implementations (e.g. `pydap`) to support versioning features.
+
+# metadata
+
+A KV store is used to store revisions. Each remote materializes this 
+DB "natively" (e.g. POSIX uses files, S3 object, etc.). See 
+
