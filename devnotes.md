@@ -36,9 +36,16 @@ There are two modes of operation:
 The above define two distinct backends for RADOS (`rados-native` or 
 `rados-posix-like`)
 
-### `checkout` (or `clone`)
-
 ## S3
 
 Similar to `posix-like` mode of RADOS, but using the S3 API instead of 
 RADOS'.
+
+## OpenDAP
+
+Initially, this will be a "dumb" remote having only one version. This 
+is mainly to be used to clone into POSIX remotes. An OpenDAP repo will 
+be defined by
+
+In the long term, the goal is to extend one of the OpenDAP 
+implementations (e.g. `pydap`) to support versioning features.
