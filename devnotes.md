@@ -49,11 +49,12 @@ of RADOS'.
 ## OpenDAP
 
 Initially, this will be a "dumb" remote having only one version. This 
-is mainly to be used to clone into POSIX remotes. An OpenDAP repo will 
-be defined by
-
-In the long term, the goal is to extend one of the OpenDAP 
-implementations (e.g. `pydap`) to support versioning features.
+is mainly to be used to clone into POSIX remotes. For this backend, a 
+kin remote is defined by an [OpenDAP 
+URL](http://docs.opendap.org/index.php/QuickStart). In the mid-term, 
+the goal is to extend one of the OpenDAP implementations (e.g. 
+[`pydap`](https://github.com/pydap/pydap)) to support versioning 
+features.
 
 # metadata
 
